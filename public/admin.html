@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ee" />
+    <title>Child Voca 관리자</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section class="admin-login" id="login-panel">
+        <div class="brand-row">
+          <img src="/icon.svg" alt="" class="app-icon" />
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h1>검색 통계</h1>
+          </div>
+        </div>
+        <form id="admin-form" class="search-form">
+          <label for="password">관리자 비밀번호</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" />
+          <button class="primary-button" type="submit">통계 보기</button>
+        </form>
+        <p id="admin-error" class="error-text hidden"></p>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h1>검색 통계</h1>
+          </div>
+          <a class="text-link" href="/">사전으로 이동</a>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span>전체 검색</span>
+            <strong id="total-count">0</strong>
+          </div>
+          <div class="metric">
+            <span>인기 검색어</span>
+            <strong id="top-query">-</strong>
+          </div>
+          <div class="metric">
+            <span>최근 검색</span>
+            <strong id="recent-date">-</strong>
+          </div>
+        </div>
+
+        <section class="dashboard-section">
+          <h2>많이 검색한 말</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>검색어</th>
+                  <th>횟수</th>
+                  <th>언어</th>
+                  <th>마지막 검색</th>
+                </tr>
+              </thead>
+              <tbody id="top-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dashboard-section">
+          <h2>최근 검색</h2>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ee" />
+    <title>어휘/단언 사전</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <img src="/icon.svg" alt="" class="app-icon" />
+          <div>
+            <p class="eyebrow">Child Voca</p>
+            <h1 id="app-title">단어 사전</h1>
+          </div>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <label for="query">단어 또는 문장</label>
+          <textarea
+            id="query"
+            name="query"
+            rows="5"
+            maxlength="800"
+            placeholder="예: diligent, I am proud of you, 배려, 관찰"
+            autocomplete="off"
+          ></textarea>
+
+          <button class="primary-button" type="submit">
+            <span class="button-icon" aria-hidden="true"></span>
+            찾아보기
+          </button>
+          <button id="input-listen" class="listen-button input-listen-button hidden" type="button" aria-label="입력한 영어 듣기">
+            <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            입력한 영어 듣기
+          </button>
+        </form>
+      </section>
+
+      <section class="result-panel" aria-live="polite">
+        <div id="empty-state" class="empty-state">
+          <div class="book-mark" aria-hidden="true"></div>
+          <h2>궁금한 말을 입력해 보세요.</h2>
+          <p>영어는 쉬운 한국어 뜻으로, 한국어는 자연스러운 영어 표현과 추가 설명으로 보여줍니다.</p>
+        </div>
+
+        <div id="loading-state" class="loading-state hidden">
+          <div class="loader" aria-hidden="true"></div>
+          <p>뜻을 차근차근 정리하고 있어요.</p>
+        </div>
+
+        <article id="answer-card" class="answer-card hidden">
+          <div class="answer-header">
+            <p id="answer-type" class="answer-type"></p>
+            <div class="answer-title-row">
+              <h2 id="answer-title"></h2>
+              <button id="title-listen" class="listen-button hidden" type="button" aria-label="영어 소리 듣기">
+                <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                듣기
+              </button>
+            </div>
+          </div>
+
+          <div id="translation-block" class="answer-block hidden">
+            <div class="block-title-row">
+              <h3 id="translation-heading">쉬운 번역</h3>
+              <button id="translation-listen" class="listen-button compact hidden" type="button" aria-label="영어 표현 듣기">
+                <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                듣기
+              </button>
+            </div>
+            <p id="translation"></p>
+          </div>
+
+          <div class="answer-block">
+            <h3 id="meaning-heading">뜻</h3>
+            <p id="simple-meaning"></p>
+          </div>
+
+          <div class="answer-block">
+            <h3>예문</h3>
+            <div id="examples" class="examples"></div>
+          </div>
+
+          <div id="similar-block" class="answer-block hidden">
+            <h3>비슷한 말</h3>
+            <div id="similar-words" class="chip-row"></div>
+          </div>
+
+          <div id="summary-block" class="summary-block hidden">
+            <p id="child-summary"></p>
+          </div>
+
+          <p id="caution" class="caution hidden"></p>
+        </article>
+
+        <div id="error-state" class="error-state hidden" role="alert"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

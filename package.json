@@ -1,0 +1,13 @@
+{
+  "name": "child-voca",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Elementary Korean/English vocabulary helper powered by Gemini.",
+  "type": "module",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

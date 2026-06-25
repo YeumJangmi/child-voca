@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="초등 말뜻 사전 아이콘">
+  <rect width="128" height="128" rx="24" fill="#f6f4ee"/>
+  <path d="M29 27h44c10 0 18 8 18 18v56H47c-10 0-18-8-18-18V27Z" fill="#ffffff" stroke="#287c67" stroke-width="6"/>
+  <path d="M55 27h44v74H55c-10 0-18-8-18-18V45c0-10 8-18 18-18Z" fill="#edf6f3" stroke="#2f5f98" stroke-width="6"/>
+  <path d="M52 52h32M52 67h25M52 82h32" stroke="#f7c948" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="35" cy="34" r="8" fill="#287c67"/>
+</svg>
